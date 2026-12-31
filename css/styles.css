@@ -186,10 +186,22 @@ body.scrolled .site-header {
 
 .brand-name {
   font-family: var(--sans);
-  font-size: .98rem;
+  font-size: .86rem;
   font-weight: 800;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
+  line-height: 1.1;
   color: var(--navy);
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: .76rem;
+    letter-spacing: .05em;
+    max-width: 12ch;
+  }
+  .brand-tag {
+    font-size: .58rem;
+  }
 }
 
 .brand-tag {

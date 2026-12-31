@@ -82,7 +82,7 @@ function renderProduct() {
     <div class="product-media product-gallery">
       ${photos.length
         ? `<img id="pdp-main-photo" src="${escapeHtml(photos[0])}" alt="${escapeHtml(p.name)}" decoding="async">`
-        : `<div class="media-fallback media-fallback-pdp" role="img" aria-label="Photo coming soon"><span>VELLOURA</span><small>photo coming soon</small></div>`}
+        : `<div class="media-fallback media-fallback-pdp" role="img" aria-label="Photo coming soon"><span>VELLOURA COLLECTION</span><small>photo coming soon</small></div>`}
       ${photos.length > 1 ? `
         <div class="product-thumbs" aria-label="Choose a photo">
           ${photos.map((src, i) => `
@@ -99,7 +99,7 @@ function renderProduct() {
       <h1>${escapeHtml(p.name)}</h1>
       ${ratingLine}
       ${priceBlock}
-      <p>${escapeHtml(p.description || "A stylish piece from Velloura.")}</p>
+      <p>${escapeHtml(p.description || "A stylish piece from Velloura Collection.")}</p>
       ${jewelryNote}
       ${sizeChoices}
       ${colorChoices}
@@ -301,10 +301,10 @@ async function init() {
     currentProduct = product;
     renderProduct();
     renderReviews();
-    document.title = `${product.name} | VELLOURA`;
+    document.title = `${product.name} | VELLOURA COLLECTION`;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) {
-      desc.setAttribute("content", `${product.name} — GHS ${product.price_ghs}. ${product.description || "Shop VELLOURA in Accra."}`.slice(0, 160));
+      desc.setAttribute("content", `${product.name} — GHS ${product.price_ghs}. ${product.description || "Shop VELLOURA COLLECTION in Accra."}`.slice(0, 160));
     }
     const related = relatedProducts(product, products, 4);
     if (relatedGrid) {

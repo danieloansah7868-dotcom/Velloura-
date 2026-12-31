@@ -1,6 +1,6 @@
-# VELLOURA — affordable clothes from Accra
+# VELLOURA COLLECTION — affordable clothes from Accra
 
-A mobile-first shop for VELLOURA. Right now the public catalogue is clothing only: streetwear and modest wear. Jewelry, hair, wigs and thrift are not for sale.
+A mobile-first shop for VELLOURA COLLECTION. Right now the public catalogue is clothing only: streetwear and modest wear. Jewelry, hair, wigs and thrift are not for sale.
 
 The site is plain HTML, CSS and JavaScript. It runs in demo mode until Supabase is connected.
 
@@ -78,4 +78,4 @@ This is a static site. Deploy the repo to Vercel (no build command). The product
 
 ## Brand logo
 
-The circular VELLOURA logo lives in `assets/logo.png` and is used as the header mark and favicon. It is not pasted as a large graphic on page content.
+The circular VELLOURA COLLECTION logo lives in `assets/logo.png` and is used as the header mark and favicon. It is not pasted as a large graphic on page content.

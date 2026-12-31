@@ -1,11 +1,11 @@
-# Velloura — Deep Review Prompt
+# Velloura Collection — Deep Review Prompt
 
 Copy everything below the line into a fresh AI session (or hand it to a human reviewer)
 with access to this repository. It is self-contained.
 
 ---
 
-You are performing a **deep review audit** of the Velloura e-commerce site
+You are performing a **deep review audit** of the Velloura Collection e-commerce site
 (`vellouracollection.com`), a static-front-end + Supabase storefront for women's fashion in
 Accra, Ghana. The repo root contains: static HTML pages (`index.html`, department and
 type landings like `fashion.html`/`dresses.html`/`shoes.html`, ~75 `delivery-*.html`

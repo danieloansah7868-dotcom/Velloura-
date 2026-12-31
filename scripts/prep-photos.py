@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare raw phone/market photos into VELLOURA listing photos.
+"""Prepare raw phone/market photos into VELLOURA COLLECTION listing photos.
 
 Usage:
     python3 scripts/prep-photos.py photo1.jpeg photo2.jpeg --stem fashion-olive-dotted-set
