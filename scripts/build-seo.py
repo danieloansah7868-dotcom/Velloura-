@@ -753,7 +753,7 @@ def type_meta(slug: str, t: dict, items: list[dict], kw: dict) -> dict:
         "dept": "fashion",
         "collection": None,
         "types": slug,
-        "title": f"{t['label']} in Accra — buy {TYPE_SYN[slug]} | from {money(min(prices))}",
+        "title": f"{t['label']} in Accra — buy {TYPE_SYN[slug]} from {money(min(prices))} | VELLOURA COLLECTION",
         "h1": t["h1"],
         "description": desc,
         "keywords": ", ".join(terms + t.get("phrases", []) + kw["global_terms"]),
