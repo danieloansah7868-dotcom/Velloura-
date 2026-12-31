@@ -1,8 +1,8 @@
-# VELLOURA — pre-launch checklist (live customer orders)
+# VELLOURA COLLECTION — pre-launch checklist (live customer orders)
 
-Last checked: **2026-12-31** · branch `arena/b7bb124a-velloura` · production domain `https://vellouracollection.com` + payment access-code fix.
+Last checked: **2026-12-31** · production domain `https://vellouracollection.com` · brand shown as **VELLOURA COLLECTION**.
 
-This is the Velloura version of the older pre-launch checklist. Several items from that
+This is the Velloura Collection version of the older pre-launch checklist. Several items from that
 older list no longer apply to this codebase: there is no `adminPassword`, no `sellerKey`
 or `seller_auth` table, and no `bookings` table. Seller Center uses real Supabase Auth
 plus an `admin_users` allowlist and database row-level security. Do not re-add those
@@ -12,7 +12,7 @@ old credentials.
 passing all 52 local checks. Three external things stand between the current site and
 real customer orders:
 
-1. Onboard **Velloura** as a tenant on Valmont-Pay and set `VALMONTPAY_TENANT_SECRET_KEY` in Vercel (payments).
+1. Onboard **Velloura Collection** as a tenant on Valmont-Pay and set `VALMONTPAY_TENANT_SECRET_KEY` in Vercel (payments).
 2. Confirm the Supabase project in `js/config.js` (`tslvalxmctnjimrbbvsd`) is live and run the SQL setup there (orders/products/admin login).
 3. Point `vellouracollection.com` DNS at Vercel (the domain is already added to the Vercel project), then optionally enable Google Sign-In and set the Supabase Auth site URL to `https://vellouracollection.com`.
 
@@ -42,12 +42,12 @@ real customer orders:
 
 ### Owner steps
 
-1. **Add the Velloura tenant** at `https://valmontpay.app/admin-login.html` →
+1. **Add the Velloura Collection tenant** at `https://valmontpay.app/admin-login.html` →
    `tenants.html` → **Add Tenant**:
-   * Slug: `velloura` (lowercase), display name: `VELLOURA`.
+   * Slug: `velloura` (lowercase), display name: `VELLOURA COLLECTION`.
    * **Allowed domains:** keep `valmontpay.app`, add `vellouracollection.com` and
      `velloura.vercel.app` (plus any Vercel preview domain if previews should pay).
-   * Environment: **Live**. Add Velloura's notification phone/email if she should get
+   * Environment: **Live**. Add Velloura Collection's notification phone/email if she should get
      her own receipt messages; set a Paystack subaccount if payouts settle separately.
    * **Copy the three secrets shown once** (`secret_key_1`, signing secret, etc.).
 2. **Set the Vercel environment variables** on project `velloura` (Vercel → Settings →
@@ -153,7 +153,7 @@ confirm no seller-sharing links or demo credentials exist anywhere.
 | **Free delivery threshold** | `js/config.js` (`freeDeliveryThreshold: 500`) | GHS 500, consistent with `delivery-returns.html`; adjust here if needed. |
 | **Products & photos** | `js/catalog.js`, `supabase/catalog-seed.sql`, `assets/products/`, `admin.html` | 276 fashion listings with photos and stock flags. Seller Center edits persist to Supabase for signed-in admins; confirm real stock numbers before launch. |
 | **SEO pages** | `scripts/build-seo.py` → `p/`, `delivery-*.html`, type landings, `sitemap.xml` | Rebuild with `python3 scripts/build-seo.py`; `git status` should stay clean. Run `python3 scripts/validate.py` (52/52 checks). |
-| **Custom domain** | Vercel project `velloura`, Spaceship DNS | `vellouracollection.com` is **added in Vercel and DNS is configured** (`A @ → 216.198.79.1`, `64.29.17.1`; `CNAME www → cname.vercel-dns.com.`; Vercel reports `misconfigured: false`, `http-01` challenge accepted). All site URLs/canonicals/sitemap use `https://vellouracollection.com`. Production serves the new domain + access-code payment code once this branch is merged to `main`. |
+| **Custom domain** | Vercel project `velloura`, Spaceship DNS | `vellouracollection.com` is **added in Vercel and DNS is configured** (`A @ → 216.198.79.1`, `64.29.17.1`; `CNAME www → cname.vercel-dns.com.`; Vercel reports `misconfigured: false`, `http-01` challenge accepted). All site URLs/canonicals/sitemap use `https://vellouracollection.com`, and production deploys from `main`. |
 | **Social links** | Footers across all pages, `contact.html`, `about.html` | Instagram `@vellouragh` — confirm handle is active. |
 
 ---

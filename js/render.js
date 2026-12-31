@@ -45,7 +45,7 @@ export function productCardHTML(product) {
         <div class="product-media-wrap">
           ${cover
             ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async">`
-            : `<div class="media-fallback" role="img" aria-label="Photo coming soon"><span>VELLOURA</span></div>`}
+            : `<div class="media-fallback" role="img" aria-label="Photo coming soon"><span>VELLOURA COLLECTION</span></div>`}
           ${badge}
         </div>
         <div class="product-card-body">

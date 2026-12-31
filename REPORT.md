@@ -1,8 +1,8 @@
-# VELLOURA Phase 1 Build Report
+# VELLOURA COLLECTION Phase 1 Build Report
 
 ## What was built
 
-A mobile-first frontend for the VELLOURA clothing shop. Plain HTML, CSS and JavaScript, ready to deploy on Vercel.
+A mobile-first frontend for the VELLOURA COLLECTION clothing shop. Plain HTML, CSS and JavaScript, ready to deploy on Vercel.
 
 The public shop is **clothes only**: streetwear and modest wear at affordable Accra prices. Jewelry, hair, wigs and thrift are stripped from navigation, chips, footers and the catalogue. Old URLs (`jewelry.html`, `hair.html`, `wigs.html`, `thrift.html`) noindex and send people to `shop.html`.
 

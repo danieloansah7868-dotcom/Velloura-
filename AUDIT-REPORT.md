@@ -1,4 +1,4 @@
-# Velloura — Deep Review Audit (2026-09-09)
+# Velloura Collection — Deep Review Audit (2026-09-09)
 
 Branch `arena/01a0863e-velloura` @ `4310319` (identical to `main`). Static analysis only — the
 sandbox has **no outbound network**, so live-Supabase and in-browser checks (§1 live DB, §5 flows,

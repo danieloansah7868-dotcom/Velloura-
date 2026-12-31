@@ -201,7 +201,7 @@ LANDINGS = {
         "file": "fashion.html",
         "dept": "fashion",
         "collection": None,
-        "title": "Women's fashion in Accra - streetwear, modest wear & sets | VELLOURA",
+        "title": "Women's fashion in Accra - streetwear, modest wear & sets | VELLOURA COLLECTION",
         "h1": "Women's fashion in Accra",
         "description": "Everyday dresses, sets, tees and trousers from Accra. Honest prices. Pay with MoMo or card.",
         "keywords": "affordable clothes Accra, dress, skirt, trousers, top, tee, blouse, streetwear, modest, Ghana",
@@ -214,7 +214,7 @@ LANDINGS = {
         ],
         "related": [("Streetwear", "streetwear.html"), ("Modest wear", "modest.html"), ("Clothes", "fashion.html")],
         "paragraphs": [
-            "VELLOURA is starting with clothes. Just affordable pieces for ordinary days in Accra: streetwear, modest sets and maxi dresses.",
+            "VELLOURA COLLECTION is starting with clothes. Just affordable pieces for ordinary days in Accra: streetwear, modest sets and maxi dresses.",
             "People search for a dress, a skirt, trousers, a tee or a set. Those words are the clothes on this page. Prices are Ghana cedis and they are meant to be payable, not premium. We do not add a size we do not cut, and we do not mark a piece in stock if it is gone.",
             "Order from your phone. Pay with MoMo or card, then we confirm on WhatsApp. Delivery is within Greater Accra only. Pick your area at checkout and the fee and days show there. Orders of GHS 500 and above ship free. Ask for a fitting photo before you confirm if you want to see how a dress or set sits.",
         ],
@@ -228,7 +228,7 @@ LANDINGS = {
         "file": "streetwear.html",
         "dept": "fashion",
         "collection": "streetwear",
-        "title": "Streetwear for women in Accra | VELLOURA",
+        "title": "Streetwear for women in Accra | VELLOURA COLLECTION",
         "h1": "Streetwear for women in Accra",
         "description": "Shop a crop set, oversized tee, wide-leg trousers and a pleated skirt. Everyday streetwear from Accra. Pay with MoMo or card.",
         "keywords": "streetwear, crop, joggers, tee, trousers, skirt, casual, Accra, Ghana",
@@ -247,7 +247,7 @@ LANDINGS = {
             "If a crop or skirt sells out, it leaves this list. We do not keep a ghost product to look busy. Prices stay in a range you can pay. This is everyday wear, not a luxury drop.",
         ],
         "faqs": [
-            ("What counts as streetwear at Velloura?", "The crop set, oversized tee, wide-leg trousers and pleated skirt on this page."),
+            ("What counts as streetwear at Velloura Collection?", "The crop set, oversized tee, wide-leg trousers and pleated skirt on this page."),
             ("Are modest dresses here?", "No. Long modest sets and maxi dresses are on the modest wear page."),
         ],
     },
@@ -255,7 +255,7 @@ LANDINGS = {
         "file": "modest.html",
         "dept": "fashion",
         "collection": "modest",
-        "title": "Modest wear in Accra | VELLOURA",
+        "title": "Modest wear in Accra | VELLOURA COLLECTION",
         "h1": "Modest wear in Accra",
         "description": "Shop a satin maxi dress, a long-line modest set and an ivory wrap dress in Accra. Pay with MoMo or card.",
         "keywords": "modest, maxi, long dress, wrap dress, modest set, Accra, Ghana",
@@ -268,7 +268,7 @@ LANDINGS = {
         ],
         "related": [("Streetwear", "streetwear.html"), ("Fashion", "fashion.html")],
         "paragraphs": [
-            "Modest wear at VELLOURA is the longer, covered clothing we stock: a long-sleeve satin maxi, a long-line top with wide trousers, and an ivory wrap dress. These are not short street sets.",
+            "Modest wear at VELLOURA COLLECTION is the longer, covered clothing we stock: a long-sleeve satin maxi, a long-line top with wide trousers, and an ivory wrap dress. These are not short street sets.",
             "If you searched for a maxi, a long dress or a modest set, the three pieces below are the current list. We do not pad this page with crop tops.",
             "Ask for a fitting photo if you want to see length on a body before you pay. Pay with MoMo or card. Delivery is within Greater Accra only.",
             "Returns on unworn clothing are within 3 days. Message WhatsApp first. Streetwear is listed on its own page so you are not sorting maxi dresses out of crop sets.",
@@ -308,9 +308,9 @@ def header_footer(prefix: str, active_nav: str = "shop"):
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="{prefix}index.html">
-        <img class="brand-logo" src="{prefix}assets/logo.png" alt="VELLOURA" width="42" height="42">
+        <img class="brand-logo" src="{prefix}assets/logo.png" alt="VELLOURA COLLECTION" width="42" height="42">
         <span class="brand-copy">
-          <span class="brand-name">VELLOURA</span>
+          <span class="brand-name">VELLOURA COLLECTION</span>
           <span class="brand-tag">Affordable clothes · Accra</span>
         </span>
       </a>
@@ -353,7 +353,7 @@ def header_footer(prefix: str, active_nav: str = "shop"):
     footer = f'''  <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p class="footer-brand">VELLOURA</p>
+        <p class="footer-brand">VELLOURA COLLECTION</p>
         <p>Affordable clothes from Accra, Ghana.</p>
         <div class="footer-socials">
           <a href="https://www.instagram.com/vellouragh" target="_blank" rel="noopener">Instagram</a>
@@ -372,7 +372,7 @@ def header_footer(prefix: str, active_nav: str = "shop"):
       </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="{prefix}about.html">About Velloura</a>
+        <a href="{prefix}about.html">About Velloura Collection</a>
         <a href="{prefix}contact.html">Contact</a>
         <a href="{prefix}terms.html">Terms</a>
         <a href="{prefix}privacy.html">Privacy</a>
@@ -381,7 +381,7 @@ def header_footer(prefix: str, active_nav: str = "shop"):
         <a href="{prefix}login.html">Seller login</a>
       </div>
       <div class="footer-bottom">
-        <p>VELLOURA © 2026. Made with pride in Ghana.</p>
+        <p>VELLOURA COLLECTION © 2026. Made with pride in Ghana.</p>
       </div>
     </div>
   </footer>
@@ -484,7 +484,7 @@ def landing_html(key: str, products: list[dict]) -> str:
             "name": meta["h1"],
             "description": meta["description"],
             "url": abs_url(meta["file"]),
-            "isPartOf": {"@type": "WebSite", "name": "VELLOURA", "url": SITE},
+            "isPartOf": {"@type": "WebSite", "name": "VELLOURA COLLECTION", "url": SITE},
         },
         {
             "@context": "https://schema.org",
@@ -576,7 +576,7 @@ def landing_html(key: str, products: list[dict]) -> str:
 
 
 DEPT_COPY = {
-    "fashion": "This is clothing from VELLOURA in Accra: everyday pieces at prices you can pay. Sizes on this page are the sizes we cut. Ask for a fitting photo on WhatsApp before you confirm if you want to see how it sits.",
+    "fashion": "This is clothing from VELLOURA COLLECTION in Accra: everyday pieces at prices you can pay. Sizes on this page are the sizes we cut. Ask for a fitting photo on WhatsApp before you confirm if you want to see how it sits.",
 }
 
 CAT_FILE = {
@@ -587,7 +587,7 @@ CAT_FILE = {
 
 
 def product_extra(product: dict) -> str:
-    bits = [DEPT_COPY.get(product["dept"], "A piece from VELLOURA in Accra.")]
+    bits = [DEPT_COPY.get(product["dept"], "A piece from VELLOURA COLLECTION in Accra.")]
     if product.get("collection") == "modest":
         bits.append("This sits on the modest wear rail: longer, covered clothing, not a crop set.")
     if product.get("collection") == "streetwear":
@@ -600,8 +600,8 @@ def product_html(product: dict, siblings: list[dict]) -> str:
     prefix = "../"
     slug = product["slug"]
     cat = CAT_FILE.get(product.get("collection") or product["dept"], "shop.html")
-    title = f"{product['name']} in Accra | VELLOURA"
-    desc = f"{product['name']} — {money(product['price_ghs'])}. {product.get('description') or ''} Shop VELLOURA in Accra.".strip()
+    title = f"{product['name']} in Accra | VELLOURA COLLECTION"
+    desc = f"{product['name']} — {money(product['price_ghs'])}. {product.get('description') or ''} Shop VELLOURA COLLECTION in Accra.".strip()
     desc = desc[:160]
     sizes = ", ".join(product.get("sizes") or []) or "One size as shown"
     colors = ", ".join(product.get("colors") or []) or "As shown"
@@ -620,14 +620,14 @@ def product_html(product: dict, siblings: list[dict]) -> str:
             "description": product.get("description") or product["name"],
             "image": abs_url(product["image"]) if product.get("image") else abs_url("assets/logo.png"),
             "sku": str(product["id"]),
-            "brand": {"@type": "Brand", "name": "VELLOURA"},
+            "brand": {"@type": "Brand", "name": "VELLOURA COLLECTION"},
             "offers": {
                 "@type": "Offer",
                 "url": abs_url(f"p/{slug}.html"),
                 "priceCurrency": "GHS",
                 "price": str(product["price_ghs"]),
                 "availability": availability,
-                "seller": {"@type": "Organization", "name": "VELLOURA"},
+                "seller": {"@type": "Organization", "name": "VELLOURA COLLECTION"},
             },
         },
         {
@@ -655,7 +655,7 @@ def product_html(product: dict, siblings: list[dict]) -> str:
 
     <div id="product-detail" class="product-detail">
       <div class="product-media">
-        {f'<img src="{prefix}{h(product["image"])}" alt="{h(product["name"])}" decoding="async">' if product.get("image") else '<div class="media-fallback media-fallback-pdp" role="img" aria-label="Photo coming soon"><span>VELLOURA</span><small>photo coming soon</small></div>'}
+        {f'<img src="{prefix}{h(product["image"])}" alt="{h(product["name"])}" decoding="async">' if product.get("image") else '<div class="media-fallback media-fallback-pdp" role="img" aria-label="Photo coming soon"><span>VELLOURA COLLECTION</span><small>photo coming soon</small></div>'}
       </div>
       <div class="product-info">
         <span class="eyebrow">{h(product["dept"])}</span>
@@ -802,9 +802,9 @@ def area_html(area: dict, products: list[dict], kw: dict, areas: list[dict]) -> 
         for s, t in kw["types"].items()
         if s in AVAILABLE_TYPES
     )
-    title = f"Clothes delivery to {name}, Accra — {area['days']}, {fee_text} | VELLOURA"
+    title = f"Clothes delivery to {name}, Accra — {area['days']}, {fee_text} | VELLOURA COLLECTION"
     desc = (
-        f"VELLOURA delivers dresses, sets, skirts and tees to {name} in {area['days']} for {fee_text} "
+        f"VELLOURA COLLECTION delivers dresses, sets, skirts and tees to {name} in {area['days']} for {fee_text} "
         f"delivery — free on orders of GHS 500 and above. Pay with MoMo or card."
     )[:160]
     keywords = f"clothes delivery {name}, delivery fee {name}, {name} Accra, " + ", ".join(kw["global_terms"])
@@ -829,7 +829,7 @@ def area_html(area: dict, products: list[dict], kw: dict, areas: list[dict]) -> 
             "name": f"Clothes delivery to {name}, Accra",
             "serviceType": "Clothing delivery",
             "areaServed": {"@type": "Place", "name": f"{name}, Greater Accra, Ghana"},
-            "provider": {"@type": "Organization", "name": "VELLOURA", "url": SITE},
+            "provider": {"@type": "Organization", "name": "VELLOURA COLLECTION", "url": SITE},
             "offers": {"@type": "Offer", "price": str(area["fee"]), "priceCurrency": "GHS"},
             "url": abs_url(file),
         },
@@ -1098,13 +1098,13 @@ def main():
     inject_head(
         ROOT / "index.html",
         SITE + "/",
-        title="Affordable clothes for women in Accra | VELLOURA",
+        title="Affordable clothes for women in Accra | VELLOURA COLLECTION",
         description="Everyday dresses, gowns, two-piece sets, skirts, tees and trousers from Accra. Honest prices. Pay with MoMo or card.",
-        keywords="affordable clothes Accra, dress Ghana, gown, two-piece set, skirt, trousers, streetwear, modest wear, VELLOURA",
+        keywords="affordable clothes Accra, dress Ghana, gown, two-piece set, skirt, trousers, streetwear, modest wear, VELLOURA COLLECTION",
         json_ld={
             "@context": "https://schema.org",
             "@type": "ClothingStore",
-            "name": "VELLOURA",
+            "name": "VELLOURA COLLECTION",
             "url": SITE,
             "image": abs_url("assets/logo.png"),
             "telephone": "+233556555317",
@@ -1120,18 +1120,18 @@ def main():
     inject_head(
         ROOT / "shop.html",
         abs_url("shop.html"),
-        title="Shop affordable clothes in Accra | VELLOURA",
-        description="Browse VELLOURA clothes in Accra — streetwear and modest wear. Pay with MoMo or card.",
-        keywords="shop Accra, clothes, dress, streetwear, modest, VELLOURA",
+        title="Shop affordable clothes in Accra | VELLOURA COLLECTION",
+        description="Browse VELLOURA COLLECTION clothes in Accra — streetwear and modest wear. Pay with MoMo or card.",
+        keywords="shop Accra, clothes, dress, streetwear, modest, VELLOURA COLLECTION",
         json_ld={
             "@context": "https://schema.org",
             "@type": "CollectionPage",
-            "name": "Shop VELLOURA",
+            "name": "Shop VELLOURA COLLECTION",
             "url": abs_url("shop.html"),
         },
     )
-    inject_head(ROOT / "about.html", abs_url("about.html"), keywords="VELLOURA, Accra, Ghana, women's brand")
-    inject_head(ROOT / "contact.html", abs_url("contact.html"), keywords="VELLOURA contact, WhatsApp Accra, 055 655 5317")
+    inject_head(ROOT / "about.html", abs_url("about.html"), keywords="VELLOURA COLLECTION, Accra, Ghana, women's brand")
+    inject_head(ROOT / "contact.html", abs_url("contact.html"), keywords="VELLOURA COLLECTION contact, WhatsApp Accra, 055 655 5317")
     inject_head(ROOT / "delivery-returns.html", abs_url("delivery-returns.html"))
     inject_head(ROOT / "terms.html", abs_url("terms.html"))
     inject_head(ROOT / "privacy.html", abs_url("privacy.html"))

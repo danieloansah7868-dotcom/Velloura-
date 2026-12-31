@@ -1,8 +1,8 @@
-// VELLOURA - one place to change shop settings.
+// VELLOURA COLLECTION - one place to change shop settings.
 // This is the ONLY file where the WhatsApp number and Supabase keys live.
 
 export const CONFIG = Object.freeze({
-  brandName: "VELLOURA",
+  brandName: "VELLOURA COLLECTION",
   currency: "GHS",
   siteUrl: "https://vellouracollection.com",
 

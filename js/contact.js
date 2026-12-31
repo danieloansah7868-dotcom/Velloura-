@@ -6,7 +6,7 @@ if (phoneEl && CONFIG.phoneDisplay) phoneEl.textContent = CONFIG.phoneDisplay;
 
 const waBtn = document.getElementById("wa-btn");
 if (waBtn) {
-  waBtn.href = buildWhatsAppLink(CONFIG.whatsappNumber, "Hi Velloura, I have a question.");
+  waBtn.href = buildWhatsAppLink(CONFIG.whatsappNumber, "Hi Velloura Collection, I have a question.");
 }
 
 const form = document.getElementById("contact-form");
@@ -20,6 +20,6 @@ form?.addEventListener("submit", (event) => {
     errorEl.textContent = "Please enter your name and a short message.";
     return;
   }
-  const text = `Hi Velloura, my name is ${name}. ${message}`;
+  const text = `Hi Velloura Collection, my name is ${name}. ${message}`;
   window.location.href = buildWhatsAppLink(CONFIG.whatsappNumber, text);
 });

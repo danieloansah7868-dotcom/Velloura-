@@ -1,4 +1,4 @@
-// Keyword vocabulary for VELLOURA clothing.
+// Keyword vocabulary for VELLOURA COLLECTION clothing.
 // Map from catalogue language to how people search (dress, skirt, modest). Used in:
 
 // 1) the keywords meta tag (minor; other engines may still read it)

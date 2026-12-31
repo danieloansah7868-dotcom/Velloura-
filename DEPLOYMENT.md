@@ -1,4 +1,4 @@
-# VELLOURA — deployment & verification runbook
+# VELLOURA COLLECTION — deployment & verification runbook
 
 Applies the 2026-09-09 auth + catalog upgrade to the live Supabase project and
 the static site. Work through the steps in order. Nothing here needs a secret

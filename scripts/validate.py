@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static regression checks for the VELLOURA repo.
+"""Static regression checks for the VELLOURA COLLECTION repo.
 
 Run after any change:  python3 scripts/validate.py
 Covers catalog integrity, SQL/catalog parity, JS syntax, local links,

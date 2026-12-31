@@ -1,4 +1,4 @@
-// Vercel serverless function: mint a Valmont-Pay access_code for a Velloura order.
+// Vercel serverless function: mint a Valmont-Pay access_code for a Velloura Collection order.
 //
 // The tenant secret key lives in the Vercel environment variable
 // VALMONTPAY_TENANT_SECRET_KEY, never in browser code. Valmont-Pay retired
@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // Valmont-Pay requires a unique reference per tenant; Velloura's short
+  // Valmont-Pay requires a unique reference per tenant; Velloura Collection's short
   // VEL-#### codes can repeat across days, so append a timestamp.
   const reference = `${orderCode}-${Date.now().toString(36).toUpperCase()}`;
   const payload = {
