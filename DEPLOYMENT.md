@@ -36,9 +36,11 @@ in the repository — the only key the website ships is the Supabase
 1. **Authentication → Sign In / Providers → Email**: enable.
 2. **Authentication → Sign Up**: disable **"Allow new users to sign up"**
    unless customer accounts are wanted — the storefront checkout and order
-   tracking work fully without accounts.
-3. **Authentication → URL Configuration**: Site URL `https://vellouragh.com`,
-   Redirect URLs `https://vellouragh.com/**`.
+   tracking work fully without accounts. Leave sign-up **ON** if customer
+   email accounts or Google Sign-In are enabled (`PRE-LAUNCH.md` §2); the
+   `admin_users` allowlist still restricts Seller Center to the owner.
+3. **Authentication → URL Configuration**: Site URL `https://vellouracollection.com`,
+   Redirect URLs `https://vellouracollection.com/**` and `https://*.vercel.app/**`.
 
 ## 4. Create the owner's login
 
@@ -180,3 +182,17 @@ On the deployed site:
    exposed, rotate keys there and redeploy with the new anon key.
 4. Confirm no service-role key appears in the repo, the site, or logs
    (`python3 scripts/validate.py` checks the repo locally).
+
+## 11. Payment (Valmont-Pay access codes)
+
+Valmont-Pay retired unsigned `pay.html?amount=…` links. Storefront payments go
+through `api/valmont-pay.js` (see `PRE-LAUNCH.md` §1 for full onboarding):
+
+1. Create the `velloura` tenant in `valmontpay.app/tenants.html` with
+   `vellouracollection.com` and `velloura.vercel.app` in `allowed_domains`.
+2. In Vercel → Project `velloura` → Environment Variables, set
+   `VALMONTPAY_TENANT_SECRET_KEY` to the tenant's `secret_key_1`, and optionally
+   `VALMONTPAY_CALLBACK_URL` to `https://vellouracollection.com/track.html` once the
+   custom domain is connected and allowlisted.
+3. Redeploy `main` so `api/valmont-pay.js` is live, then place a GHS 1.00 test
+   order with MTN MoMo and card and confirm the ledger/receipts.

@@ -22,9 +22,9 @@ Seller Center: `login.html` — Supabase Auth (email + password). The account mu
 
 ## Payment
 
-Checkout shows **Pay**, with Valmont underneath. Customers pay with MTN MoMo, Vodafone Cash, AirtelTigo or card. After they place an order they tap Pay; Velloura then confirms on WhatsApp.
+Checkout shows **Pay**, with Valmont underneath. Customers pay with MTN MoMo, Vodafone Cash, AirtelTigo or card. An email address is required so Valmont-Pay can send a receipt.
 
-Real charges need a merchant payment link (`pay.html?access_code=…`) from the Valmont dashboard. Do not put Valmont or Paystack secret keys in this repo. The public site only stores `CONFIG.valmontPayUrl`.
+Valmont-Pay retired unsigned `?amount=` links. The browser calls `POST /api/valmont-pay` (`api/valmont-pay.js`), a serverless function that uses `VALMONTPAY_TENANT_SECRET_KEY` from the Vercel environment to mint a one-time `pay.html?access_code=…` link. No Valmont or Paystack secret belongs in this repo; the public site only stores `CONFIG.valmontPayUrl` and `CONFIG.valmontPayEndpoint`. See `PRE-LAUNCH.md` for tenant onboarding and verification.
 
 ## Connecting Supabase
 
@@ -74,7 +74,7 @@ Old single-photo listings keep working: the `image` column stays as the cover, a
 
 ## Deploying
 
-This is a static site. Deploy the repo to Vercel (no build command). Do not connect `vellouragh.com` until the owner approves the build.
+This is a static site. Deploy the repo to Vercel (no build command). The production domain is `https://vellouracollection.com`, added to Vercel project `velloura`; its DNS at Spaceship must point to Vercel (`PRE-LAUNCH.md` §5).
 
 ## Brand logo
 
