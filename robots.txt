@@ -14,4 +14,4 @@ Disallow: /hair.html
 Disallow: /wigs.html
 Disallow: /thrift.html
 
-Sitemap: https://vellouragh.com/sitemap.xml
+Sitemap: https://vellouracollection.com/sitemap.xml

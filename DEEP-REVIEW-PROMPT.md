@@ -6,7 +6,7 @@ with access to this repository. It is self-contained.
 ---
 
 You are performing a **deep review audit** of the Velloura e-commerce site
-(`vellouragh.com`), a static-front-end + Supabase storefront for women's fashion in
+(`vellouracollection.com`), a static-front-end + Supabase storefront for women's fashion in
 Accra, Ghana. The repo root contains: static HTML pages (`index.html`, department and
 type landings like `fashion.html`/`dresses.html`/`shoes.html`, ~75 `delivery-*.html`
 area pages, 276 generated product pages in `p/`), `js/` (catalog data in
@@ -50,7 +50,7 @@ consistency), **LOW** (polish).
   `products 276 landings 9 areas 75`; git diff after rebuild must be empty (generated
   pages are in sync with data files).
 - Every indexed page: unique `<title>` and meta description, self-referencing
-  canonical on `https://vellouragh.com/`, exactly one `<h1>`, valid JSON-LD (parse
+  canonical on `https://vellouracollection.com/`, exactly one `<h1>`, valid JSON-LD (parse
   every `application/ld+json` block). No `aggregateRating`, no `review` markup, no
   fabricated stock/price/FAQ claims anywhere — structured data must mirror visible
   content only.

@@ -97,8 +97,8 @@ function renderCheckout() {
             <span class="hint">Use this number to track your order.</span>
           </div>
           <div class="field">
-            <label for="email">Email <span class="hint">(optional)</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" value="${escapeHtml(prev.email || "")}">
+            <label for="email">Email <span class="hint">(for your payment receipt)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" value="${escapeHtml(prev.email || "")}" required>
           </div>
           <div class="field">
             <label for="area">Area in Greater Accra</label>
@@ -159,31 +159,60 @@ function getFieldValue(form, name) {
 function validateForm(form) {
   const name = getFieldValue(form, "customer_name").trim();
   const phone = getFieldValue(form, "phone").trim().replace(/[^0-9]/g, "");
+  const email = getFieldValue(form, "email").trim();
   const area = getFieldValue(form, "area");
   const errors = [];
 
   if (name.length < 2) errors.push("Please enter your full name.");
   if (!isValidGhanaPhone(phone)) errors.push("Please enter a Ghana phone number like 024 123 4567.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.push("Please enter a valid email for your payment receipt.");
+  }
   if (!isDeliverableArea(area)) errors.push("Please choose a Greater Accra area.");
   return errors;
 }
 
-function valmontPayHref(record) {
-  const base = CONFIG.valmontPayUrl || "https://valmontpay.app";
-  const url = new URL(base);
-  url.searchParams.set("ref", record.order_code || "");
-  url.searchParams.set("amount", String(record.total_ghs || ""));
-  url.searchParams.set("currency", "GHS");
-  if (record.customer_name) url.searchParams.set("name", record.customer_name);
-  if (record.phone) url.searchParams.set("phone", record.phone);
-  if (record.customer_email) url.searchParams.set("email", record.customer_email);
-  return url.toString();
+// Valmont-Pay retired unsigned ?amount= links. The serverless endpoint mints
+// a one-time access_code with the tenant secret kept off the browser.
+async function requestValmontPayLink(record) {
+  const endpoint = CONFIG.valmontPayEndpoint || "/api/valmont-pay";
+  try {
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        order_code: record.order_code,
+        amount: Number(record.total_ghs),
+        email: record.customer_email,
+        phone: record.phone
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    const base = CONFIG.valmontPayUrl || "https://valmontpay.app";
+    if (
+      response.ok &&
+      data &&
+      data.ok === true &&
+      typeof data.pay_url === "string" &&
+      data.pay_url.startsWith(`${base}/pay.html?access_code=`)
+    ) {
+      return { ok: true, pay_url: data.pay_url };
+    }
+    return {
+      ok: false,
+      error: (data && data.error) || "We could not start online payment. Please confirm on WhatsApp."
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error: "We could not reach the payment service. Please try again or confirm on WhatsApp."
+    };
+  }
 }
 
 function renderSuccess(record) {
   const waMessage = buildOrderSummaryText(record);
   const waLink = buildWhatsAppLink(CONFIG.whatsappNumber, waMessage);
-  const payHref = valmontPayHref(record);
   const days = deliveryDays(record.area);
 
   content.innerHTML = `
@@ -197,9 +226,10 @@ function renderSuccess(record) {
           Items: ${formatGHS(record.items_total)} · Delivery: ${record.delivery_fee === 0 ? "Free" : formatGHS(record.delivery_fee)}<br>
           <strong>Total: ${formatGHS(record.total_ghs)}</strong>
         </p>
-        <a class="btn btn-primary btn-full pay-now-btn" href="${escapeHtml(payHref)}" target="_blank" rel="noopener">
+        <button id="pay-now" type="button" class="btn btn-primary btn-full pay-now-btn">
           <span>Pay now · ${formatGHS(record.total_ghs)}</span>
-        </a>
+        </button>
+        <p id="pay-error" class="error-text" hidden></p>
         <a class="btn btn-ghost btn-full" href="${waLink}" target="_blank" rel="noopener">WhatsApp order number</a>
         <a class="btn btn-ghost btn-full" href="track.html?phone=${encodeURIComponent(record.phone)}">Track with phone</a>
       </div>
@@ -207,7 +237,25 @@ function renderSuccess(record) {
         <a class="btn btn-ghost" href="shop.html">Continue shopping</a>
       </div>
     </section>`;
-  window.open(payHref, "_blank", "noopener");
+
+  const payBtn = document.getElementById("pay-now");
+  const payError = document.getElementById("pay-error");
+  const label = payBtn.querySelector("span");
+  const originalLabel = label ? label.textContent : "";
+  payBtn.addEventListener("click", async () => {
+    payError.hidden = true;
+    payBtn.disabled = true;
+    if (label) label.textContent = "Opening payment...";
+    const result = await requestValmontPayLink(record);
+    if (result.ok) {
+      window.location.href = result.pay_url;
+      return;
+    }
+    payBtn.disabled = false;
+    if (label) label.textContent = originalLabel;
+    payError.textContent = result.error;
+    payError.hidden = false;
+  });
 }
 
 async function submitOrder(form) {

@@ -22,7 +22,7 @@ def attr(text: str) -> str:
     return h(text).replace('"', "&quot;")
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://vellouragh.com"
+SITE = "https://vellouracollection.com"
 TODAY = date.today().isoformat()
 
 BAG_PATH = (
